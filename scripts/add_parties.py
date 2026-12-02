@@ -10,7 +10,8 @@ load_dotenv()
 API_KEY = os.getenv("FEC_API_KEY")  # Replace with your actual FEC API key. I'm not giving you mine :).
 BASE_URL = "https://api.open.fec.gov/v1" 
 
-master_df = pd.read_csv("merged_battleground_senate_data.csv")
+os.makedirs("data", exist_ok=True)
+master_df = pd.read_csv("data/merged_battleground_senate_data.csv")
 
 unique_committees = master_df["committee_id"].dropna().unique().tolist()
 print(f"Found {len(unique_committees)} unique committees to process.")
