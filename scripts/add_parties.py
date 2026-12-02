@@ -1,9 +1,13 @@
 # This script adds party information to the merged battleground senate data CSV file. It uses the FEC API to get the party information for each candidate in the merged data.
+import os
+import time
+from dotenv import load_dotenv
 import pandas as pd
 import requests
-import time
 
-API_KEY = "REMOED_SECRET"  # Replace with your actual FEC API key. I'm not giving you mine :).
+load_dotenv()
+
+API_KEY = os.getenv("FEC_API_KEY")  # Replace with your actual FEC API key. I'm not giving you mine :).
 BASE_URL = "https://api.open.fec.gov/v1" 
 
 master_df = pd.read_csv("merged_battleground_senate_data.csv")
