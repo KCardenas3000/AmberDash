@@ -49,7 +49,7 @@ master_df["committee_party"] = master_df["committee_id"].map(committee_party_map
 
 master_df["committee_party"] = master_df["committee_party"].fillna("Unknown")
 
-final_output = "final_battleground_senate_audit.csv"
+final_output = "data/final_battleground_senate_audit.csv"
 master_df.to_csv(final_output, index=False)
 
 print(f"Party information added and saved to {final_output}.")
