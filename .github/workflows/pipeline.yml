@@ -8,12 +8,14 @@ on:
 jobs:
   sync-data:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Check out repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
@@ -27,7 +29,10 @@ jobs:
           FEC_API_KEY: ${{ secrets.FEC_API_KEY }}
         run: |
           python scripts/senate_pipeline.py
+          python scripts/data_merger.py
+          python scripts/add_parties.py
           python scripts/clean_transform.py
+          python scripts/db_ingest.py
 
       - name: Commit and push updated data
         run: |
