@@ -22,5 +22,5 @@ def categorize_spending(desc):
         return "Operational & Miscellaneous"
 
 df["spending_category_clean"] = df["disbursement_description"].apply(categorize_spending)
-df.to_csv("powerbi_ready_senate_audit.csv", index=False)
-print("Updated CSV saved as powerbi_ready_senate_audit.csv!")
+df.to_csv("data/powerbi_ready_senate_audit.csv", index=False)
+print("Updated CSV saved as data/powerbi_ready_senate_audit.csv!")
